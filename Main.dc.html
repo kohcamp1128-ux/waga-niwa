@@ -167,10 +167,19 @@ button{font-family:inherit}
 <h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #2F5D3A">わが家の行事</h2>
 <span style="font-size: 13px; color: #5B6B5E; line-height: 1.5">年に一度の家族のイベントを、しおりと一緒に残します。</span>
 <sc-for list="{{events}}" as="it" hint-placeholder-count="2">
+<sc-if value="{{it.linked}}" hint-placeholder-val="{{ false }}">
+<a href="{{it.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #CFDDE6; color: #1D2F3A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.notLinked}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #ECE8DC; border-radius: 16px; box-sizing: border-box">
 <span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #CFDDE6; color: #1D2F3A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
 <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
 </div>
+</sc-if>
 </sc-for>
 <span style="font-size: 12px; color: #5B6B5E; padding-top: 4px">来年以降の行事も、あとから足せます</span>
 </div>
@@ -213,10 +222,19 @@ button{font-family:inherit}
 <div style="padding: 16px 20px 0 20px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; font-weight: 700; color: #5B6B5E">野菜</span>
 <sc-for list="{{vegetables}}" as="it" hint-placeholder-count="6">
+<sc-if value="{{it.linked}}" hint-placeholder-val="{{ false }}">
+<a href="{{it.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #D9E8C4; color: #23312A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.notLinked}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #ECE8DC; border-radius: 16px; box-sizing: border-box">
 <span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #D9E8C4; color: #23312A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
 <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
 </div>
+</sc-if>
 </sc-for>
 </div>
 
