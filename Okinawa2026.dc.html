@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>2026年沖縄のページ</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EA;font-family:'Zen Maru Gothic',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; max-width: 560px; margin: 0 auto; min-height: 844px; box-sizing: border-box; background: #F6F3EA; color: #23312A; font-family: 'Zen Maru Gothic', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 20px; background: #2F5D3A; color: #FFFFFF">
+<span style="font-size: 14px; font-weight: 700">編集モード（家族だけ）</span>
+<button onClick="{{endEdit}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: #F6E7A6; color: #3B3411; font-size: 14px; font-weight: 700; cursor: pointer">保存して終了</button>
+</div>
+</sc-if>
+
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 4px 12px">
+<a href="Main.dc.html" aria-label="メイン画面にもどる" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; background: #FFFFFF">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</a>
+<span style="font-size: 13px; color: #5B6B5E">わが家の庭</span>
+</div>
+
+<div style="padding: 4px 20px 0 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="height: 380px; border-radius: 20px; overflow: hidden; background: #ECE8DC"><img src="./assets/49855749f8d1bf48153be2f327697a2c.jpg" alt="OKINAWA FAMILY TRIP 2026" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%"></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 32px; font-weight: 700; color: #2F5D3A">2026年 沖縄</h1><span style="padding: 4px 12px; border-radius: 12px; background: #F6E7A6; color: #23312A; font-size: 13px; font-weight: 700">9/18〜9/21</span><span style="padding: 4px 12px; border-radius: 12px; background: #ECE8DC; color: #23312A; font-size: 13px; font-weight: 700">行事</span></div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; color: #5B6B5E">書いた人</span><span style="padding: 4px 12px; border-radius: 12px; background: #D9E8C4; color: #23312A; font-size: 13px; font-weight: 700">KOH</span></div>
+
+<div style="{{blockStyle}}">
+<div style="padding: 10px 12px; border-radius: 12px; background: #F6E7A6; color: #3B3411; font-size: 13px; line-height: 1.6">個人情報があるページです。見るには、合言葉が必要です。</div><h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">2026年 沖縄ファミリートリップ</h2><p style="margin: 0; font-size: 14px; line-height: 1.7">2026年9月18日（金）〜9月21日（月）の、3泊4日。家族みんなで、沖縄に行きました。</p><p style="margin: 0; font-size: 14px; line-height: 1.7">わが家は、毎年、旅のしおりを作ります。</p><span style="font-size: 12px; color: #5B6B5E">表紙のイラスト</span>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">旅券（りょけん）</h2><p style="margin: 0; font-size: 14px; line-height: 1.7">子どもたちも、自分で旅券を持って旅をします。お父さんお母さんに、ついてきている感じを、少しでもなくして、「いっしょに旅をしている」感じを大切にしたいからです。</p><p style="margin: 0; font-size: 14px; line-height: 1.7">旅券には、毎年、QRコードを付けています。</p><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><img src="./assets/a57655f2d0cd53ee74c8e7bf0f7c52e6.jpg" alt="チピちゃんの旅券" style="display: block; width: 100%; border-radius: 8px"><img src="./assets/927ec4236e6e2938c1a392622bb222cc.jpg" alt="KOHの旅券" style="display: block; width: 100%; border-radius: 8px"><img src="./assets/ad5e17b7f6d4785bbc000b6a076f9bad.jpg" alt="はるの旅券" style="display: block; width: 100%; border-radius: 8px"><img src="./assets/8026e668878c968c2856b8eef3865508.jpg" alt="がくの旅券" style="display: block; width: 100%; border-radius: 8px"></div><span style="font-size: 12px; color: #5B6B5E">左上から：チピちゃん、KOH、はる、がく（QRコードは、ぼかしています）</span>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">1日目　9/18（金）</h2><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">06:30</span><span style="font-size: 14px; line-height: 1.7">羽田発（JAL901）。おうちは、朝4時に出発！</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">09:00</span><span style="font-size: 14px; line-height: 1.7">那覇着。「めんそーれ」って、どういう意味かな？</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">10:00</span><span style="font-size: 14px; line-height: 1.7">レンタカーを受け取る（バナナレンタカー 那覇国際通り店）。旭橋で、ゆいレールをおりる。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">おひる</span><span style="font-size: 14px; line-height: 1.7">A&W 牧港店（浦添市）で、ハンバーガー！</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">15:00</span><span style="font-size: 14px; line-height: 1.7">ANAインターコンチネンタル万座ビーチリゾートに、チェックイン。ここに2泊。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">17:00</span><span style="font-size: 14px; line-height: 1.7">サブマリンJr.（潜水艦の船）に乗る。</span></div></div><span style="font-size: 12px; color: #5B6B5E; line-height: 1.5">ホテルでは、プールか、海の上のアスレチックで遊べます。</span>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">2日目　9/19（土）</h2><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">朝</span><span style="font-size: 14px; line-height: 1.7">本部港へ（1時間）</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">11:00</span><span style="font-size: 14px; line-height: 1.7">フェリーで、伊江島へ。おじーに会いに行って、元気にあいさつしよう！</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">16:30</span><span style="font-size: 14px; line-height: 1.7">おばーのお見舞い（もとぶ野毛病院）</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">18:15</span><span style="font-size: 14px; line-height: 1.7">はま寿司 名護店（予約）。あなご？まぐろ？ラーメン？</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">夜</span><span style="font-size: 14px; line-height: 1.7">ホテルにもどる。花火が上がる予定！</span></div></div><span style="font-size: 12px; color: #5B6B5E; line-height: 1.5">時間があれば、伊江ビーチで遊びます。白い砂浜が、きれいです。</span>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">3日目　9/20（日）</h2><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">11:00</span><span style="font-size: 14px; line-height: 1.7">ホテルをチェックアウト</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 52px"></span><span style="font-size: 14px; line-height: 1.7">美ら海水族館（本部町）。ジンベエザメに会おう！</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 52px"></span><span style="font-size: 14px; line-height: 1.7">宮里そば（名護市）で、沖縄そば。パスタもあるよ！</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 52px"></span><span style="font-size: 14px; line-height: 1.7">アメリカンビレッジで、お土産を、自分で買ってみよう。アイスもピザもあるよ！</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 52px"></span><span style="font-size: 14px; line-height: 1.7">那覇・国際通りでお買いもの。マクブのお刺身を食べる。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">15:00</span><span style="font-size: 14px; line-height: 1.7">琉球オリオンホテル 那覇国際通りに、チェックイン。1泊。</span></div></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">4日目　9/21（月）</h2><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 52px"></span><span style="font-size: 14px; line-height: 1.7">体験工房スターランドで、キーホルダー作り！</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 52px"></span><span style="font-size: 14px; line-height: 1.7">シークワーサー ヨナーズ本店（豊見城市）。ジュースが、蛇口から出てくるんだよ！</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 52px"></span><span style="font-size: 14px; line-height: 1.7">Jimmy's 那覇店。クッキーとマフィンが、おいしいよ。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 52px"></span><span style="font-size: 14px; line-height: 1.7">国際通りで、お土産を買う。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">16:00</span><span style="font-size: 14px; line-height: 1.7">レンタカー返却</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">18:50</span><span style="font-size: 14px; line-height: 1.7">那覇発（JAL918）</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">21:20</span><span style="font-size: 14px; line-height: 1.7">羽田着。たのしかったね、また行こうね！</span></div></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">ホテルの施設（ANAインターコンチネンタル万座）</h2><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">大浴場</span><span style="font-size: 14px; line-height: 1.7">サウナつき。ホテル棟内。6:00〜9:00／15:00〜23:00。7歳以上は男女別。4歳は大人といっしょに入浴OK。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">コイン
+ランドリー</span><span style="font-size: 14px; line-height: 1.7">ホテル棟1階。水着や服の洗濯に便利。500〜800円、乾燥は別に200円。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">万座ビーチ</span><span style="font-size: 14px; line-height: 1.7">ホテルの目の前のプライベートビーチ。9月は海水浴 9:00〜18:00。カヤック、SUPもあります。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">プール</span><span style="font-size: 14px; line-height: 1.7">9月：8:00〜20:00。キッズゾーン、滝のあるエリア、タオル貸し出しあり。</span></div><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; min-width: 52px; padding: 2px 8px; border-radius: 10px; background: #D9E8C4; color: #23312A; font-size: 12px; font-weight: 700; text-align: center">ビーチ
+サイド</span><span style="font-size: 14px; line-height: 1.7">9月：9:00〜18:00。キッズプールとライフガードあり。</span></div></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">持ち物</h2><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px"><span style="font-size: 13px; line-height: 1.5">□ ETCカード</span><span style="font-size: 13px; line-height: 1.5">□ 車のケータイフォルダ2つ</span><span style="font-size: 13px; line-height: 1.5">□ 車の運転者用ケータイフォルダ</span><span style="font-size: 13px; line-height: 1.5">□ 車の合鍵</span><span style="font-size: 13px; line-height: 1.5">□ 子供達の保険証</span><span style="font-size: 13px; line-height: 1.5">□ 子供達の薬</span><span style="font-size: 13px; line-height: 1.5">□ ケータイ吸入薬</span><span style="font-size: 13px; line-height: 1.5">□ 着替え（温かいものも）</span><span style="font-size: 13px; line-height: 1.5">□ サングラス</span><span style="font-size: 13px; line-height: 1.5">□ ランニンググッズ</span><span style="font-size: 13px; line-height: 1.5">□ Vitasアミノ酸</span><span style="font-size: 13px; line-height: 1.5">□ 水着</span><span style="font-size: 13px; line-height: 1.5">□ Suica</span><span style="font-size: 13px; line-height: 1.5">□ 日焼け止め</span><span style="font-size: 13px; line-height: 1.5">□ サンダル</span><span style="font-size: 13px; line-height: 1.5">□ 航空券カード</span><span style="font-size: 13px; line-height: 1.5">□ 子供達のお財布</span><span style="font-size: 13px; line-height: 1.5">□ 浮き輪</span><span style="font-size: 13px; line-height: 1.5">□ ミニランタン</span><span style="font-size: 13px; line-height: 1.5">□ マスク</span><span style="font-size: 13px; line-height: 1.5">□ ハンディファン</span><span style="font-size: 13px; line-height: 1.5">□ おてふき</span><span style="font-size: 13px; line-height: 1.5">□ 青汁</span><span style="font-size: 13px; line-height: 1.5">□ ブラトップ白系</span><span style="font-size: 13px; line-height: 1.5">□ コンタクト</span><span style="font-size: 13px; line-height: 1.5">□ 眼鏡</span><span style="font-size: 13px; line-height: 1.5">□ ゴーグル</span><span style="font-size: 13px; line-height: 1.5">□ ばんそうこう</span><span style="font-size: 13px; line-height: 1.5">□ 麦茶鉄</span></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">思い出の写真</h2><img src="./assets/6a496648dbbdbfe1ce28a4953ba695f8.jpg" alt="伊江ビーチのブランコ" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">伊江ビーチのブランコ</span><img src="./assets/553fb0ba7725b6e4190c1c06d5328891.jpg" alt="沖縄そば" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">沖縄そば</span><img src="./assets/593e19e6bd74d27b4a763a35e4ce1f9a.jpg" alt="フェリーをおりたところ" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">フェリーをおりたところ</span><img src="./assets/18e3a38d920bc01324f3466de25c836c.jpg" alt="家族のうち1人だけ、旅行ではなく、合宿をしていました！" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">家族のうち1人だけ、旅行ではなく、合宿をしていました！</span><img src="./assets/20fdecf6959d26144f8db4c45916d93f.jpg" alt="サブマリンの窓から、海の中をのぞく" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">サブマリンの窓から、海の中をのぞく</span><img src="./assets/d9b4d832fa6d12748c24f7b4f34659db.jpg" alt="伊江ビーチで" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">伊江ビーチで</span><img src="./assets/08e95ebb833cfca567e1aec708445ae8.jpg" alt="おじーの家で" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">おじーの家で</span><img src="./assets/d554caed41dcdf80d59a90f33807a365.jpg" alt="おじーの家で、みんなで" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">おじーの家で、みんなで</span><img src="./assets/a61fdc96ed0a01e6cf6f17deb909bdac.jpg" alt="伊江ビーチで" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">伊江ビーチで</span><img src="./assets/9365755a1ef10f637edba56f705f1ddf.jpg" alt="キーホルダー作り" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">キーホルダー作り</span><img src="./assets/15400f686101fec0deead2f54eb59ebb.jpg" alt="サメの看板の前で、ガオー！" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">サメの看板の前で、ガオー！</span><img src="./assets/920649c898d35d4d3b56f8b522bedd98.jpg" alt="空港で、UNO" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">空港で、UNO</span><img src="./assets/e49eaa3532b50b62975cf3d2da03f070.jpg" alt="飛行機の中で" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">飛行機の中で</span><img src="./assets/8061895f09c7a56f26a4aa1f21eda4c9.jpg" alt="帰りの空港で。もうねむねむ" style="display: block; width: 100%; border-radius: 14px; max-height: 480px; object-fit: cover; object-position: 50% 35%"><span style="font-size: 12px; color: #5B6B5E">帰りの空港で。もうねむねむ</span>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; align-items: center; gap: 14px">
+<div style="flex: none; width: 84px; height: 84px; background: #23312A; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 18px; font-weight: 700">QR</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 700">この木に貼るQRコード</span>
+<span style="font-size: 12px; color: #5B6B5E; line-height: 1.5">読み取ると、このページが開きます（誰でも見られます）</span>
+</div>
+</div>
+
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{askPin}}" style="min-height: 52px; border-radius: 26px; border: 0; background: #2F5D3A; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">編集する（家族用・合言葉）</button>
+</sc-if>
+</div>
+
+<sc-if value="{{pinOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; overflow: auto; background: rgba(35,49,42,0.55)">
+<div style="margin: 90px 20px 0 20px; padding: 20px; border-radius: 24px; background: #F6F3EA; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="width: 100%; display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #2F5D3A">家族の合言葉</h2>
+<button onClick="{{closePin}}" aria-label="閉じる" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<span style="font-size: 13px; color: #4A5A4D">4けたの数字を入れてください（モックなのでどの数字でも開きます）</span>
+<div style="display: flex; gap: 14px">
+<sc-for list="{{pinDots}}" as="d" hint-placeholder-count="4">
+<span style="{{d.style}}"></span>
+</sc-for>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+<sc-if value="{{k.blank}}" hint-placeholder-val="{{ false }}">
+<div></div>
+</sc-if>
+<sc-if value="{{k.isKey}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{k.press}}" aria-label="{{k.aria}}" style="min-height: 56px; border-radius: 16px; border: 0; background: #FFFFFF; color: #23312A; font-size: 22px; font-weight: 700; cursor: pointer">{{k.label}}</button>
+</sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const pin = s.pin || '';
+const editing = !!s.editing;
+const press = (d) => () => {
+const cur = (this.state && this.state.pin) || '';
+if (cur.length >= 4) return;
+const next = cur + d;
+if (next.length === 4) {
+this.setState({ pin: '', pinOpen: false, editing: true });
+} else {
+this.setState({ pin: next });
+}
+};
+const keys = ['1','2','3','4','5','6','7','8','9'].map((d) => ({ label: d, aria: d, isKey: true, blank: false, press: press(d) }));
+keys.push({ label: '', aria: '', isKey: false, blank: true, press: () => {} });
+keys.push({ label: '0', aria: '0', isKey: true, blank: false, press: press('0') });
+keys.push({ label: '消す', aria: '1文字消す', isKey: true, blank: false, press: () => this.setState({ pin: ((this.state && this.state.pin) || '').slice(0, -1) }) });
+const photoStyle = (bg) => 'aspect-ratio: 1 / 1; border-radius: 12px; background: ' + bg + '; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #23312A';
+const bgs = ['#F3E3A1', '#CFE0C3', '#E9D9A4', '#D7E4CF', '#F6E7A6', '#CFE0C3'];
+return {
+editing,
+notEditing: !editing,
+pinOpen: !!s.pinOpen,
+askPin: () => { if (!editing) this.setState({ pinOpen: true, pin: '' }); },
+closePin: () => this.setState({ pinOpen: false, pin: '' }),
+endEdit: () => this.setState({ editing: false }),
+blockStyle: 'padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 10px;' + (editing ? ' outline: 2px dashed #2F5D3A; outline-offset: -2px;' : ''),
+photoButtonLabel: editing ? '写真を追加する' : '写真を追加（合言葉が必要）',
+photos: [],
+photoCount: '',
+pinDots: [0, 1, 2, 3].map((i) => ({ style: 'width: 18px; height: 18px; border-radius: 9px; border: 2px solid #2F5D3A; background: ' + (i < pin.length ? '#2F5D3A' : 'transparent') })),
+keys
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>わが家の庭 メイン画面</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="icon" href="./assets/4552d9153647904b7736f45b6519cc52.png" type="image/png">
+<link rel="apple-touch-icon" href="./assets/4552d9153647904b7736f45b6519cc52.png">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EA;font-family:'Zen Maru Gothic',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+@keyframes logoOut{0%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(5px)}}
+@keyframes noiseFlash{0%{opacity:0}40%{opacity:.38}100%{opacity:0}}
+@keyframes noiseShift{0%{background-position:0 0}20%{background-position:-37px 23px}40%{background-position:19px -41px}60%{background-position:-53px -17px}80%{background-position:31px 47px}100%{background-position:-11px 9px}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; max-width: 560px; margin: 0 auto; height: 100vh; min-height: 640px; box-sizing: border-box; overflow: hidden; background: #F6F3EA; color: #23312A; font-family: 'Zen Maru Gothic', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 20px 20px 8px 20px; min-height: 56px; box-sizing: border-box">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; color: #2F5D3A; text-align: center">わが家の庭</h1>
+<sc-if value="{{gardenTab}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{toggleMenu}}" aria-label="メニューを開く" style="position: absolute; right: 16px; top: 12px; width: 48px; height: 48px; border-radius: 24px; border: 0; background: #2F5D3A; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</sc-if>
+</div>
+
+<sc-if value="{{gardenTab}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column">
+<div style="padding: 8px 20px 0 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 220px">
+<div style="{{maskStyle}}">
+<img src="{{slideSrc}}" alt="{{slideLabel}}" style="{{imgStyle}}">
+</div>
+<sc-if value="{{logoSlide}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #F6F3EA; display: flex; align-items: center; justify-content: center; animation: logoOut 2.2s ease-in-out 1.5s both; border-radius: 18px"><img src="./assets/ce247c98a432b4fe54d589cf476c9a9b.png" alt="Wakui Garden ロゴ" style="display: block; height: 100%; width: auto; mix-blend-mode: multiply"></div>
+<div style="{{noiseStyle}}"></div>
+</sc-if>
+<sc-if value="{{notLogoSlide}}" hint-placeholder-val="{{ true }}">
+<span style="position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); padding: 4px 14px; border-radius: 14px; background: rgba(35,49,42,0.78); color: #FFFFFF; font-size: 13px; font-weight: 700; white-space: nowrap">{{slideLabel}}</span>
+</sc-if>
+</div>
+<div style="display: flex; justify-content: center; gap: 8px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+<span style="{{d.style}}"></span>
+</sc-for>
+</div>
+</div>
+
+<div style="margin: 14px 20px 0 20px; padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 0 rgba(47,93,58,0.12)">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #2F5D3A">11月 今月やること</h2>
+<span style="font-size: 11px; color: #5B6B5E">サンプル</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: none; min-width: 64px; padding: 4px 8px; border-radius: 10px; background: #F6E7A6; color: #3B3411; font-size: 12px; font-weight: 700; text-align: center">{{t.who}}</span>
+<span style="font-size: 14px; line-height: 1.5">{{t.what}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="margin: 14px 20px 0 20px; display: flex; gap: 10px">
+<button onClick="{{toggleMenu}}" style="flex: 1; min-height: 52px; border-radius: 16px; border: 2px solid #2F5D3A; background: transparent; color: #2F5D3A; font-size: 15px; font-weight: 700; cursor: pointer">庭木・設備の一覧を見る</button>
+</div>
+
+<div style="margin-top: auto; padding: 12px 20px 12px 20px; font-size: 12px; color: #5B6B5E; text-align: center">各ページのQRコードを木やタンクに貼ります</div>
+</div>
+</sc-if>
+
+<sc-if value="{{jobsTab}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; overflow: auto; padding: 12px 20px 0 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #2F5D3A">わが家のしごと</h2>
+<span style="font-size: 13px; color: #5B6B5E; line-height: 1.5">毎年くりかえす、わが家の恒例行事です。やり方と、その年の気づきを残します。</span>
+<sc-for list="{{jobs}}" as="it" hint-placeholder-count="3">
+<sc-if value="{{it.toLink}}" hint-placeholder-val="{{ false }}">
+<a href="{{it.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #F3D9B6; color: #3B2A11; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.notLink}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #ECE8DC; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #F3D9B6; color: #3B2A11; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+</div>
+</sc-if>
+</sc-for>
+<span style="font-size: 12px; color: #5B6B5E; padding-top: 4px">ほかのしごとも、あとから足せます</span>
+</div>
+</sc-if>
+
+<sc-if value="{{recipeTab}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; overflow: auto; padding: 12px 20px 0 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #2F5D3A">わが家のレシピ</h2>
+<span style="font-size: 13px; color: #5B6B5E; line-height: 1.5">材料と手順を見ながら、子供たちが自分で作れます。庭の収穫物ともつながります。</span>
+<sc-for list="{{recipes}}" as="it" hint-placeholder-count="3">
+<sc-if value="{{it.toSuta}}" hint-placeholder-val="{{ false }}">
+<a href="Suta.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #F2C9C2; color: #3A1511; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.toKhao}}" hint-placeholder-val="{{ false }}">
+<a href="Khaoman.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #F2C9C2; color: #3A1511; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.toHref}}" hint-placeholder-val="{{ false }}">
+<a href="{{it.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #F2C9C2; color: #3A1511; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.notLinked}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #ECE8DC; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #F2C9C2; color: #3A1511; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+</div>
+</sc-if>
+</sc-for>
+<span style="font-size: 12px; color: #5B6B5E; padding-top: 4px">材料と手順は、あとから書き足します</span>
+</div>
+</sc-if>
+
+<sc-if value="{{eventLocked}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; overflow: auto; padding: 12px 20px 0 20px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #2F5D3A">わが家の行事</h2>
+<span style="font-size: 13px; color: #4A5A4D; text-align: center; line-height: 1.6">個人情報があるため、見るときも合言葉が必要です。4けたの数字を入れてください。</span>
+<div style="display: flex; gap: 14px">
+<sc-for list="{{edots}}" as="d" hint-placeholder-count="4">
+<span style="{{d.style}}"></span>
+</sc-for>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ekeys}}" as="k" hint-placeholder-count="12">
+<sc-if value="{{k.blank}}" hint-placeholder-val="{{ false }}">
+<div></div>
+</sc-if>
+<sc-if value="{{k.isKey}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{k.press}}" aria-label="{{k.aria}}" style="min-height: 52px; border-radius: 16px; border: 0; background: #FFFFFF; color: #23312A; font-size: 22px; font-weight: 700; cursor: pointer">{{k.label}}</button>
+</sc-if>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #5B6B5E">モックなので、どの数字でも開きます</span>
+</div>
+</sc-if>
+
+<sc-if value="{{eventOpen}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; overflow: auto; padding: 12px 20px 0 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #2F5D3A">わが家の行事</h2>
+<span style="font-size: 13px; color: #5B6B5E; line-height: 1.5">年に一度の家族のイベントを、しおりと一緒に残します。</span>
+<sc-for list="{{events}}" as="it" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; background: #ECE8DC; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #CFDDE6; color: #1D2F3A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+</div>
+</sc-for>
+<span style="font-size: 12px; color: #5B6B5E; padding-top: 4px">来年以降の行事も、あとから足せます</span>
+</div>
+</sc-if>
+
+<div style="display: flex; background: #FFFFFF; border-top: 1px solid #DAD5C4">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.press}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #F6F3EA; display: flex; flex-direction: column; overflow: auto">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px 20px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #2F5D3A">メニュー</h2>
+<button onClick="{{toggleMenu}}" aria-label="メニューを閉じる" style="width: 48px; height: 48px; border-radius: 24px; border: 0; background: #2F5D3A; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+
+<div style="padding: 8px 20px 0 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #5B6B5E">庭木</span>
+<sc-for list="{{trees}}" as="it" hint-placeholder-count="6">
+<sc-if value="{{it.linked}}" hint-placeholder-val="{{ false }}">
+<a href="{{it.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #F6E7A6; color: #3B3411; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.notLinked}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #ECE8DC; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #D7E4CF; color: #23312A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+
+<div style="padding: 16px 20px 0 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #5B6B5E">野菜</span>
+<sc-for list="{{vegetables}}" as="it" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #ECE8DC; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #D9E8C4; color: #23312A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+</div>
+</sc-for>
+</div>
+
+<div style="padding: 16px 20px 24px 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #5B6B5E">設備</span>
+<sc-for list="{{facilities}}" as="it" hint-placeholder-count="2">
+<sc-if value="{{it.toTank}}" hint-placeholder-val="{{ false }}">
+<a href="Tank.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #CFDDE6; color: #1D2F3A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.toWell}}" hint-placeholder-val="{{ false }}">
+<a href="Well.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #CFDDE6; color: #1D2F3A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.toHref}}" hint-placeholder-val="{{ false }}">
+<a href="{{it.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #CFDDE6; color: #1D2F3A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+</sc-if>
+<sc-if value="{{it.toNone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box; opacity: 0.7">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #CFDDE6; color: #1D2F3A; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{it.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+<span style="font-size: 12px; color: #5B6B5E">準備中</span>
+</div>
+</sc-if>
+</sc-for>
+<span style="font-size: 12px; color: #5B6B5E; padding-top: 4px">モックでは、レモン・雨水タンク・雨水井戸のページが開けます</span>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this._t = setInterval(() => {
+const s = this.state || {};
+this.setState({ slide: ((s.slide || 0) + 1) % 10 });
+}, 4000);
+}
+componentWillUnmount() {
+if (this._t) clearInterval(this._t);
+}
+renderVals() {
+const s = this.state || {};
+const slide = s.slide || 0;
+const menuOpen = !!s.menu;
+const slides = [
+{ label: 'ロゴ', src: './assets/f283aa96572dc63174dbcc67a8a4fd9e.jpg', logo: true },
+{ label: 'トマト', src: './assets/f283aa96572dc63174dbcc67a8a4fd9e.jpg' },
+{ label: '唐辛子', src: './assets/b6401229bf53816c779ea9b0df4b1e56.jpg' },
+{ label: 'ピーマン', src: './assets/4986d671c173646c96a9ecb771032811.jpg' },
+{ label: 'ニンニク', src: './assets/7bd48df70cd61edcb42912ef57b7e34f.jpg' },
+{ label: 'ジャガイモ', src: './assets/9c496991286929c909938cc6aa46a99a.jpg' },
+{ label: 'ホップ', src: './assets/68ec73ce2ba0142826f599e617115617.jpg' },
+{ label: 'ブドウ', src: './assets/a7ba441a456dfbbe4d55e620b37ceae8.jpg' },
+{ label: 'バジル', src: './assets/666c0a61127cac4ba7d6472348e2cbe6.jpg' },
+{ label: 'はじまりの絵', src: './assets/ffde96dc8b1cb279226104fe0715d851.jpg', drawing: true }
+];
+const cur = slides[slide];
+const mk = (name, initial, sub, linked, href) => ({ name, initial, sub, href: href || '', linked: !!linked, notLinked: !linked });
+const fc = (name, initial, sub, to) => ({ name, initial, sub, toTank: to === 'tank', toWell: to === 'well', toHref: !!to && to.indexOf('.html') > 0, href: to || '', toNone: !to });
+const jc = (name, initial, sub, href) => ({ name, initial, sub, href: href || '', toLink: !!href, notLink: !href });
+const rc = (name, initial, sub, to) => ({ name, initial, sub, toSuta: to === 'suta', toKhao: to === 'khao', toHref: !!to && to.indexOf('.html') > 0, href: to || '' });
+return {
+menuOpen,
+gardenTab: (s.tab || 'garden') === 'garden',
+jobsTab: s.tab === 'jobs',
+recipeTab: s.tab === 'recipe',
+tabs: [['garden', '庭'], ['jobs', 'しごと'], ['recipe', 'レシピ'], ['event', '行事']].map((p) => ({
+label: p[1],
+press: () => this.setState({ tab: p[0], menu: false, eunlocked: false, epin: '' }),
+style: 'flex: 1; min-height: 64px; border: 0; background: transparent; cursor: pointer; font-size: 17px; font-weight: 700; padding-bottom: 8px; color: ' + ((s.tab || 'garden') === p[0] ? '#2F5D3A' : '#5B6B5E') + '; box-shadow: ' + ((s.tab || 'garden') === p[0] ? 'inset 0 3px 0 0 #2F5D3A' : 'none')
+})),
+jobs: [
+jc('味噌づくり', '味', '毎年1月', 'Miso.dc.html'),
+jc('シークワーサーの仕事', 'シ', '毎年10〜11月', 'ShikuwasaJob.dc.html'),
+jc('アンチョビ作り', 'ア', 'イワシで作る', 'Anchovy.dc.html'),
+jc('梅干し作り', '梅', '毎年6〜7月', 'Umeboshi.dc.html'),
+jc('醤油作り', '醤', '大豆で作る', 'Shoyu.dc.html'),
+jc('豆板醤作り', '豆', '唐辛子で作る', 'Toubanjan.dc.html'),
+jc('お餅つき', '餅', '毎年お正月', 'Mochitsuki.dc.html'),
+jc('養鰻', '鰻', 'プロジェクト準備中', 'Unagi.dc.html'),
+jc('ビオトープ', 'ビ', 'プロジェクト準備中', 'Biotope.dc.html'),
+jc('海ぶどう養殖', '海', 'プロジェクト準備中', 'Umibudo.dc.html')
+],
+recipes: [
+rc('カオマンガイ', 'カ', '', 'khao'),
+rc('ペスカトーレ', 'ペ', '漁師風', 'Pescatore.dc.html'),
+rc('ペペロンチーノ', 'ペ', 'ニンニクと唐辛子', 'Peperoncino.dc.html'),
+rc('ジェノベーゼ', 'ジ', 'バジルたっぷり', 'Genovese.dc.html'),
+rc('舞茸とベーコンのクリームパスタ', '舞', 'パスタにハマったきっかけ', 'MaitakeCream.dc.html'),
+rc('すた丼', '掟', 'すた丼の掟', 'suta'),
+rc('生姜焼き', '生', '豚バラ・万能ダレ', 'Shogayaki.dc.html'),
+rc('世界の山ちゃん', '世', '手羽先', 'Yamachan.dc.html')
+],
+events: [
+mk('2026年沖縄', '沖', 'しおり・旅券', true, 'Okinawa2026.dc.html'),
+mk('2025年沖縄', '沖', 'しおり・旅券', true, 'Okinawa2025.dc.html')
+],
+eventLocked: s.tab === 'event' && !s.eunlocked,
+eventOpen: s.tab === 'event' && !!s.eunlocked,
+edots: [0, 1, 2, 3].map((i) => ({ style: 'width: 18px; height: 18px; border-radius: 9px; border: 2px solid #2F5D3A; background: ' + (i < (s.epin || '').length ? '#2F5D3A' : 'transparent') })),
+ekeys: (() => {
+const press = (d) => () => {
+const cur = (this.state && this.state.epin) || '';
+if (cur.length >= 4) return;
+const next = cur + d;
+if (next.length === 4) { this.setState({ epin: '', eunlocked: true }); } else { this.setState({ epin: next }); }
+};
+const ks = ['1','2','3','4','5','6','7','8','9'].map((d) => ({ label: d, aria: d, isKey: true, blank: false, press: press(d) }));
+ks.push({ label: '', aria: '', isKey: false, blank: true, press: () => {} });
+ks.push({ label: '0', aria: '0', isKey: true, blank: false, press: press('0') });
+ks.push({ label: '消す', aria: '1文字消す', isKey: true, blank: false, press: () => this.setState({ epin: ((this.state && this.state.epin) || '').slice(0, -1) }) });
+return ks;
+})(),
+toggleMenu: () => this.setState({ menu: !menuOpen }),
+slideLabel: cur.label,
+logoSlide: !!cur.logo,
+notLogoSlide: !cur.logo,
+noiseStyle: 'position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 18px; pointer-events: none; background-image: url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(#n)'/></svg>") + '"); animation: noiseFlash 2.2s ease-in-out 1.5s both, noiseShift 0.25s steps(5) infinite',
+slideSrc: cur.src,
+maskStyle: 'position: absolute; left: -10px; top: 0; right: -10px; bottom: 0; ' + (cur.drawing
+? '-webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 52%, transparent 100%); mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 52%, transparent 100%)'
+: '-webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #000 45%, transparent 100%)'),
+imgStyle: cur.drawing
+? 'width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply'
+: 'width: 100%; height: 100%; object-fit: cover; opacity: 0.92',
+dots: slides.map((x, i) => ({ style: 'width: ' + (i === slide ? 22 : 8) + 'px; height: 8px; border-radius: 4px; background: ' + (i === slide ? '#2F5D3A' : '#B9C7B8') })),
+tasks: [
+{ who: 'レモン', what: '地植え。寒い夜は不織布や藁で根元と枝を守る' },
+{ who: 'ゆず・シークワーサー', what: '鉢なので、霜が降りる前に軒下へ移動' },
+{ who: '雨水タンク', what: '落ち葉やゴミを掃除して、水の通り道を確認' },
+{ who: '胡椒', what: '鉢のまま室内で管理中（10月から）' }
+],
+trees: [
+mk('レモン', 'レ', '地植え', true, 'Lemon.dc.html'),
+mk('山椒', '山', '朝倉山椒', true, 'Sansho.dc.html'),
+mk('胡椒', '胡', '鉢植え・10月から室内', true, 'Kosho.dc.html'),
+mk('オリーブ', 'オ', 'ネオディオブランコ・ミッション', true, 'Olive.dc.html'),
+mk('シークワーサー', 'シ', '鉢植え', true, 'Shikuwasa.dc.html'),
+mk('ゆず', 'ゆ', '鉢植え', true, 'Yuzu.dc.html'),
+mk('ブドウ', 'ブ', '東側・デラウェア', true, 'Budo.dc.html'),
+mk('ホップ', 'ホ', '南側・緑のカーテン', true, 'Hop.dc.html'),
+mk('ローズマリー', 'ロ', '地植え', true, 'Rosemary.dc.html')
+],
+vegetables: [
+mk('ジャガイモ', 'ジ', '春・秋の年2回', true, 'Jagaimo.dc.html'),
+mk('トマト', 'ト', '中玉・ミニ', true, 'Tomato.dc.html'),
+mk('ピーマン', 'ピ', '夏は少なめ・秋にどっさり', true, 'Piman.dc.html'),
+mk('きゅうり', 'き', 'ウリハムシに注意', true, 'Kyuri.dc.html'),
+mk('ナス', 'ナ', '夏〜秋・長くとれる', true, 'Nasu.dc.html'),
+mk('ゴーヤ', 'ゴ', 'ほっといても育つ', true, 'Goya.dc.html'),
+mk('唐辛子', '唐', 'スパイスの主役', true, 'Togarashi.dc.html'),
+mk('ズッキーニ', 'ズ', 'カボチャの仲間', true, 'Zucchini.dc.html'),
+mk('ニンニク', 'ニ', '挑戦中・ホワイト六片', true, 'Ninniku.dc.html'),
+mk('生姜', '生', '育てたことがある', true, 'Shoga.dc.html'),
+mk('バジル', 'バ', 'トマトのおとなり・ジェノベーゼ', true, 'Basil.dc.html')
+],
+facilities: [
+fc('雨水タンク', 'タ', '300ℓ', 'tank'),
+fc('雨水井戸', '井', '2026年4月完成', 'well'),
+fc('ハンモック', 'ハ', 'ウッドデッキ', 'Hammock.dc.html'),
+fc('単管パイプ', '単', '2026年に作った', 'Tanpan.dc.html')
+]
+};
+}
+}
+</script>
+</body>
+</html>

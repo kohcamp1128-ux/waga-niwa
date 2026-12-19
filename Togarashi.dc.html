@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>唐辛子のページ</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EA;font-family:'Zen Maru Gothic',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; max-width: 560px; margin: 0 auto; min-height: 844px; box-sizing: border-box; background: #F6F3EA; color: #23312A; font-family: 'Zen Maru Gothic', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 20px; background: #2F5D3A; color: #FFFFFF">
+<span style="font-size: 14px; font-weight: 700">編集モード（家族だけ）</span>
+<button onClick="{{endEdit}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: #F6E7A6; color: #3B3411; font-size: 14px; font-weight: 700; cursor: pointer">保存して終了</button>
+</div>
+</sc-if>
+
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 4px 12px">
+<a href="Main.dc.html" aria-label="メイン画面にもどる" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; background: #FFFFFF">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</a>
+<span style="font-size: 13px; color: #5B6B5E">わが家の庭</span>
+</div>
+
+<div style="padding: 4px 20px 0 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="height: 380px; border-radius: 20px; overflow: hidden; background: #ECE8DC"><div style="position: relative; height: 100%"><img src="./assets/52029a0a550e9ec7164f10656a5231b8.jpg" alt="唐辛子" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 32px; font-weight: 700; color: #2F5D3A">唐辛子</h1><span style="padding: 4px 12px; border-radius: 12px; background: #F6E7A6; color: #23312A; font-size: 13px; font-weight: 700">食料自給率 第1位</span><span style="padding: 4px 12px; border-radius: 12px; background: #ECE8DC; color: #23312A; font-size: 13px; font-weight: 700">スパイスの主役</span></div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; color: #5B6B5E">書いた人</span><span style="padding: 4px 12px; border-radius: 12px; background: #D9E8C4; color: #23312A; font-size: 13px; font-weight: 700">KOH</span></div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">わが家の食料自給率、第1位！</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">唐辛子は、わが家でいちばん自給できている作物です。一年中つかうので、なくてはならない食材です。</p>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">わが家の3種類</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">わが家では、「げきから」という品種と、鷹の爪、ハラペーニョの3種類を育てています。</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="position: relative; height: 100%"><img src="./assets/d3859590ffc2760cc4c3ebe2bbbf7754.jpg" alt="げきから" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div><div style="position: relative; height: 100%"><img src="./assets/025b936ee6e2a78e3d1a0dcdc7397ad8.jpg" alt="鷹の爪" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div><div style="position: relative; height: 100%"><img src="./assets/c2dd3ba689ea8bb88b79be308fc66e96.jpg" alt="ハラペーニョ" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div></div>
+<span style="font-size: 12px; color: #5B6B5E">左から：げきから、鷹の爪、ハラペーニョ</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><div style="position: relative; height: 100%"><img src="./assets/6cea55096fbc5790c81025fd4ca934e4.jpg" alt="唐辛子" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div><div style="position: relative; height: 100%"><img src="./assets/f7b7120530a2efa52a09f103b94adb7f.jpg" alt="手のひらの唐辛子" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">何に使う？</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">スパイスとして使うことが多い食材です。おすすめの食べ方というより、味つけの主役です。</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">1</span><span style="font-size: 15px; line-height: 1.8; padding-top: 2px">一味唐辛子にします。</span></div><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">2</span><span style="font-size: 15px; line-height: 1.8; padding-top: 2px">コーレーグース（沖縄の島唐辛子の調味料）にします。</span></div><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">3</span><span style="font-size: 15px; line-height: 1.8; padding-top: 2px">豆板醤を作ります。</span></div><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">4</span><span style="font-size: 15px; line-height: 1.8; padding-top: 2px">パスタによく使います。</span></div></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">一味唐辛子</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">乾燥させた唐辛子を砕いて、一味唐辛子にします。</p>
+<div style="position: relative; height: 100%"><img src="./assets/0bb073a574a56b66329fb04d91fd4f80.jpg" alt="一味唐辛子" style="display: block; width: 100%; border-radius: 14px; max-height: 420px; object-fit: cover"></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">豆板醤</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">豆板醤も、自分の家で作ります。そら豆と唐辛子、にんにくを使います。</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><div style="position: relative; height: 100%"><img src="./assets/654f5eef1ac1616a746d85f6ec6ff1e0.jpg" alt="そら豆" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div><div style="position: relative; height: 100%"><img src="./assets/6531bcf62ecb517caac842d89d961b62.jpg" alt="唐辛子とにんにく" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div></div>
+<span style="font-size: 12px; color: #5B6B5E">左：そら豆　右：唐辛子とにんにくをまぜているところ</span>
+<div style="position: relative; height: 100%"><img src="./assets/13b01853914a3d1921b311a90d79d114.jpg" alt="できあがった豆板醤" style="display: block; width: 100%; border-radius: 14px; max-height: 420px; object-fit: cover"></div>
+<span style="font-size: 12px; color: #5B6B5E">できあがった豆板醤</span>
+
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">パスタに入れる</h2>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><img src="./assets/ceb5d860a59bebe12559f9185b259c10.jpg" alt="WAKUI PASTA ロゴ" style="display: block; width: 160px; height: 160px; object-fit: cover; border-radius: 16px"><span style="font-size: 12px; color: #5B6B5E">わが家の勝手なパスタブランド「WAKUI PASTA」</span></div>
+<div style="position: relative; height: 100%"><img src="./assets/6e05603fc5ac547101a16b1573c341aa.jpg" alt="牡蠣のペペロンチーノ" style="display: block; width: 100%; border-radius: 14px; max-height: 360px; object-fit: cover"></div>
+<span style="font-size: 12px; color: #5B6B5E">牡蠣のパスタ。唐辛子をのせて</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><div style="position: relative; height: 100%"><img src="./assets/018a4d28fe1fe85dc02ad3d20806bc37.jpg" alt="エビとイカのペペロンチーノ" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div><div style="position: relative; height: 100%"><img src="./assets/f3b6ff65f42bff09f957f935ef517182.jpg" alt="エビのトマトパスタ" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">虫と手入れ</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">特に何もしなくても、収穫までいける作物です。</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">虫は、テントウムシダマシとホオズキカメムシ（？）がつきます。</p>
+<div style="padding: 10px 12px; border-radius: 12px; background: #F6E7A6; color: #3B3411; font-size: 13px; line-height: 1.6">トマトやナスと同じナス科なので、同じ虫がつきます。見つけたら、手でとります。</div>
+
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">植え頃（関東）</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; min-width: 84px; padding: 3px 10px; border-radius: 10px; background: #D9E8C4; font-size: 13px; font-weight: 700; text-align: center">苗を植える</span><span style="font-size: 14px; line-height: 1.6">5月上旬〜中旬</span></div><div style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; min-width: 84px; padding: 3px 10px; border-radius: 10px; background: #D9E8C4; font-size: 13px; font-weight: 700; text-align: center">収穫</span><span style="font-size: 14px; line-height: 1.6">8月〜11月ごろ（赤くなったものから）</span></div></div>
+
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">きれいな赤で乾燥させるコツ</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">収穫したあと、直射日光に当てて乾燥させると、きれいな赤が白っぽくなってしまいます。</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">1</span><span style="font-size: 15px; line-height: 1.8; padding-top: 2px">収穫したら、ネットなどに入れます。</span></div><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">2</span><span style="font-size: 15px; line-height: 1.8; padding-top: 2px">冷蔵庫に入れて、乾燥させます。</span></div><div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">3</span><span style="font-size: 15px; line-height: 1.8; padding-top: 2px">日かげ干しよりも、きれいな赤のまま乾燥できます。</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><div style="position: relative; height: 100%"><img src="./assets/833ea30d7bee007ee78fd8c41ecfc9c0.jpg" alt="ネットに入れた唐辛子" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div><div style="position: relative; height: 100%"><img src="./assets/ab0203f8363480afb4147ad6bb61115e.jpg" alt="乾燥した唐辛子" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div></div>
+<span style="font-size: 12px; color: #5B6B5E">左：ネットに入れて乾燥するところ　右：乾燥した唐辛子</span>
+<div style="position: relative; height: 100%"><img src="./assets/52029a0a550e9ec7164f10656a5231b8.jpg" alt="ひもでくくった唐辛子" style="display: block; width: 100%; border-radius: 14px; max-height: 420px; object-fit: cover"></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">唐辛子は「こしょう」だった？</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">唐辛子は、昔「コショウ」と呼ばれていたことがあります。</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">柚子胡椒は、柚子の皮に塩と青唐辛子をまぜて、ブレンダーにかけたものです。コショウは入っていないのに「胡椒」と呼ばれるのは、こういうわけです。</p>
+
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">ハラペーニョはピクルスに</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">ハラペーニョは、わが家ではピクルスにして保存しています。刻んで、ピザにのせることが多いです。</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><div style="position: relative; height: 100%"><img src="./assets/0c5764a784ca14dc3917fab6ddafab72.jpg" alt="実のなったハラペーニョ" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div><div style="position: relative; height: 100%"><img src="./assets/c2dd3ba689ea8bb88b79be308fc66e96.jpg" alt="ハラペーニョ" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px"></div></div>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">コーレグース</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">沖縄の調味料です。唐辛子と泡盛を混ぜるだけで作れます。沖縄そばにかけて食べます。</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">生の唐辛子より、乾燥させた唐辛子を入れたほうが、辛さも風味もよく出る気がしています。</p>
+<img src="./assets/2d4944ce7f8a080d2adcb015533b09e8.jpg" alt="作ったコーレグースと沖縄そば" style="display: block; width: 100%; border-radius: 14px; max-height: 420px; object-fit: cover">
+<span style="font-size: 12px; color: #5B6B5E">作ったコーレグース。後ろは沖縄そば</span>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">アルバム</h2>
+<div style="position: relative; height: 100%"><img src="./assets/47bb03eccb0eb6e9ec26d4d12caf91d8.jpg" alt="とれた日の野菜" style="display: block; width: 100%; border-radius: 14px; max-height: 420px; object-fit: cover"></div>
+<div style="position: relative; height: 100%"><img src="./assets/6cea55096fbc5790c81025fd4ca934e4.jpg" alt="唐辛子" style="display: block; width: 100%; border-radius: 14px; max-height: 360px; object-fit: cover"></div>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; align-items: center; gap: 14px">
+<div style="flex: none; width: 84px; height: 84px; background: #23312A; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 18px; font-weight: 700">QR</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 700">この木に貼るQRコード</span>
+<span style="font-size: 12px; color: #5B6B5E; line-height: 1.5">読み取ると、このページが開きます（誰でも見られます）</span>
+</div>
+</div>
+
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{askPin}}" style="min-height: 52px; border-radius: 26px; border: 0; background: #2F5D3A; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">編集する（家族用・合言葉）</button>
+</sc-if>
+</div>
+
+<sc-if value="{{pinOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; overflow: auto; background: rgba(35,49,42,0.55)">
+<div style="margin: 90px 20px 0 20px; padding: 20px; border-radius: 24px; background: #F6F3EA; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="width: 100%; display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #2F5D3A">家族の合言葉</h2>
+<button onClick="{{closePin}}" aria-label="閉じる" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<span style="font-size: 13px; color: #4A5A4D">4けたの数字を入れてください（モックなのでどの数字でも開きます）</span>
+<div style="display: flex; gap: 14px">
+<sc-for list="{{pinDots}}" as="d" hint-placeholder-count="4">
+<span style="{{d.style}}"></span>
+</sc-for>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+<sc-if value="{{k.blank}}" hint-placeholder-val="{{ false }}">
+<div></div>
+</sc-if>
+<sc-if value="{{k.isKey}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{k.press}}" aria-label="{{k.aria}}" style="min-height: 56px; border-radius: 16px; border: 0; background: #FFFFFF; color: #23312A; font-size: 22px; font-weight: 700; cursor: pointer">{{k.label}}</button>
+</sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const pin = s.pin || '';
+const editing = !!s.editing;
+const press = (d) => () => {
+const cur = (this.state && this.state.pin) || '';
+if (cur.length >= 4) return;
+const next = cur + d;
+if (next.length === 4) {
+this.setState({ pin: '', pinOpen: false, editing: true });
+} else {
+this.setState({ pin: next });
+}
+};
+const keys = ['1','2','3','4','5','6','7','8','9'].map((d) => ({ label: d, aria: d, isKey: true, blank: false, press: press(d) }));
+keys.push({ label: '', aria: '', isKey: false, blank: true, press: () => {} });
+keys.push({ label: '0', aria: '0', isKey: true, blank: false, press: press('0') });
+keys.push({ label: '消す', aria: '1文字消す', isKey: true, blank: false, press: () => this.setState({ pin: ((this.state && this.state.pin) || '').slice(0, -1) }) });
+const photoStyle = (bg) => 'aspect-ratio: 1 / 1; border-radius: 12px; background: ' + bg + '; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #23312A';
+const bgs = ['#F3E3A1', '#CFE0C3', '#E9D9A4', '#D7E4CF', '#F6E7A6', '#CFE0C3'];
+return {
+editing,
+notEditing: !editing,
+pinOpen: !!s.pinOpen,
+askPin: () => { if (!editing) this.setState({ pinOpen: true, pin: '' }); },
+closePin: () => this.setState({ pinOpen: false, pin: '' }),
+endEdit: () => this.setState({ editing: false }),
+blockStyle: 'padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 10px;' + (editing ? ' outline: 2px dashed #2F5D3A; outline-offset: -2px;' : ''),
+photoButtonLabel: editing ? '写真を追加する' : '写真を追加（合言葉が必要）',
+photos: [],
+photoCount: '',
+pinDots: [0, 1, 2, 3].map((i) => ({ style: 'width: 18px; height: 18px; border-radius: 9px; border: 2px solid #2F5D3A; background: ' + (i < pin.length ? '#2F5D3A' : 'transparent') })),
+keys
+};
+}
+}
+</script>
+</body>
+</html>

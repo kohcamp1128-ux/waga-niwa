@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>すた丼のレシピ</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EA;font-family:'Zen Maru Gothic',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 560px; margin: 0 auto; min-height: 844px; box-sizing: border-box; background: #F6F3EA; color: #23312A; font-family: 'Zen Maru Gothic', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 4px 12px">
+<a href="Main.dc.html" aria-label="メイン画面にもどる" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; background: #FFFFFF">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</a>
+<span style="font-size: 13px; color: #5B6B5E">わが家のレシピ</span>
+</div>
+
+<div style="padding: 0 20px 0 20px; display: flex; flex-direction: column; gap: 14px">
+
+<div style="position: relative; height: 300px; margin: 0 -10px">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 48%, transparent 100%); mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 48%, transparent 100%)">
+<img src="./assets/4a57f26020a1ee8e692b1393818ae06b.jpg" alt="すた丼の写真" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%">
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 16px; padding: 0 0 4px 0">
+<span style="flex: none; width: 84px; height: 84px; border-radius: 42px; background: #F2C9C2; color: #3A1511; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700">掟</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 700; color: #2F5D3A">すた丼</h1>
+<span style="font-size: 13px; color: #5B6B5E">すた丼の掟</span>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 12px; color: #5B6B5E">書いた人</span>
+<span style="padding: 4px 12px; border-radius: 12px; background: #D9E8C4; color: #23312A; font-size: 13px; font-weight: 700">KOH</span>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">材料</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{materials}}" as="m" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #ECE8DC">
+<span style="font-size: 15px; font-weight: 700">{{m.name}}</span>
+<span style="font-size: 13px; color: #5B6B5E; text-align: right">{{m.amount}}</span>
+</div>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #5B6B5E">1人前の目安です。作りながら直します</span>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">秘伝ダレの割合</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{sauce}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #ECE8DC">
+<span style="font-size: 15px; font-weight: 700">{{m.name}}</span>
+<span style="font-size: 18px; font-weight: 700; color: #2F5D3A">{{m.amount}}</span>
+</div>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #5B6B5E; line-height: 1.6">この割合で混ぜ合わせたものを、秘伝ダレとして使います。1人前の目安は、醤油・みりん・料理酒を各大さじ1、オイスターソースを小さじ1です</span>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">作り方</h2>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">{{s.n}}</span>
+<span style="font-size: 15px; line-height: 1.8; padding-top: 2px">{{s.text}}</span>
+</div>
+</sc-for>
+<div style="padding: 14px; background: #F6E7A6; border-radius: 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: #3B3411">ここでの目的</span>
+<span style="font-size: 14px; line-height: 1.7; color: #3B3411">秘伝ダレのアルコールを飛ばすこと。ニンニクに火を通して、肉に味をつけること。</span>
+</div>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">盛り方</h2>
+<sc-for list="{{serving}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 16px; background: #2F5D3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">{{s.n}}</span>
+<span style="font-size: 15px; line-height: 1.8; padding-top: 2px">{{s.text}}</span>
+</div>
+</sc-for>
+<div style="padding: 14px; background: #F6E7A6; border-radius: 14px; display: flex; gap: 14px; align-items: center">
+<span style="flex: none; width: 56px; height: 56px; border-radius: 12px; background: #23312A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700">井</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700; color: #3B3411">海苔をしく理由</span>
+<span style="font-size: 14px; line-height: 1.6; color: #3B3411">タレをご飯に染み込ませすぎないようにするため。海苔の旨味を足すため。</span>
+</div>
+</div>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">食べ方のポイント</h2>
+<span style="font-size: 15px; line-height: 1.8">かっ込むように食べる。</span>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">庭とつながる</h2>
+<span style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; border-radius: 14px; background: #ECE8DC; font-size: 15px; font-weight: 700">
+ニンニクのページを見る
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</span>
+<span style="font-size: 12px; color: #5B6B5E">庭の食材のページへ飛べるようにします（モックでは押せません）</span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2150}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+materials: [
+{ name: '豚バラ肉', amount: '100〜150g（食べられる量）' },
+{ name: '長ネギ', amount: '1/2本くらい' },
+{ name: 'ニンニク', amount: '1かけ（すりおろし）' },
+{ name: '秘伝ダレ', amount: '下の割合で混ぜたもの' },
+{ name: '胡麻油', amount: '大さじ1/2くらい' },
+{ name: 'ご飯', amount: 'どんぶり1杯' },
+{ name: '海苔', amount: '「井」の字にしく分（1/2〜1枚）' },
+{ name: '卵黄', amount: '1個、中心にのせる' }
+],
+sauce: [
+{ name: '醤油', amount: '1' },
+{ name: 'みりん', amount: '1' },
+{ name: '料理酒', amount: '1' },
+{ name: 'オイスターソース', amount: '0.3' }
+],
+steps: [
+{ n: 1, text: '中華鍋に胡麻油を入れて、煙が出るくらいまで熱します。' },
+{ n: 2, text: '豚バラ肉を炒めて、軽く焼き目がついたら、' },
+{ n: 3, text: '長ネギを入れて、長ネギに火が通るまで炒めます。' },
+{ n: 4, text: 'いい感じに炒められたら、秘伝ダレとニンニクを入れて、最後の味付け炒めをします。' }
+],
+serving: [
+{ n: 1, text: 'ご飯の上に、海苔を「井」の字の形にしきます。' },
+{ n: 2, text: 'その上に、作ったすた丼を、豪快にのせます。' },
+{ n: 3, text: 'できれば、卵黄を中心にのせたら、パーフェクト！！' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

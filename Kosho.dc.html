@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>胡椒のページ</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EA;font-family:'Zen Maru Gothic',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; max-width: 560px; margin: 0 auto; min-height: 844px; box-sizing: border-box; background: #F6F3EA; color: #23312A; font-family: 'Zen Maru Gothic', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 20px; background: #2F5D3A; color: #FFFFFF">
+<span style="font-size: 14px; font-weight: 700">編集モード（家族だけ）</span>
+<button onClick="{{endEdit}}" style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: #F6E7A6; color: #3B3411; font-size: 14px; font-weight: 700; cursor: pointer">保存して終了</button>
+</div>
+</sc-if>
+
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 4px 12px">
+<a href="Main.dc.html" aria-label="メイン画面にもどる" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; background: #FFFFFF">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</a>
+<span style="font-size: 13px; color: #5B6B5E">わが家の庭</span>
+</div>
+
+<div style="padding: 4px 20px 0 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="height: 340px; border-radius: 20px; overflow: hidden; background: #ECE8DC"><img src="./assets/477967328c92c6262c5351cfbc3110c1.jpg" alt="胡椒（ブラックペッパー）" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%"></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<h1 style="margin: 0; font-size: 32px; font-weight: 700; color: #2F5D3A">胡椒</h1>
+<span style="padding: 4px 12px; border-radius: 12px; background: #F6E7A6; color: #23312A; font-size: 13px; font-weight: 700">ブラックペッパー</span>
+<span style="padding: 4px 12px; border-radius: 12px; background: #ECE8DC; color: #23312A; font-size: 13px; font-weight: 700">鉢植え</span>
+<span style="padding: 4px 12px; border-radius: 12px; background: #ECE8DC; color: #23312A; font-size: 13px; font-weight: 700">2026年6月から</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 12px; color: #5B6B5E">書いた人</span>
+<span style="padding: 4px 12px; border-radius: 12px; background: #D9E8C4; color: #23312A; font-size: 13px; font-weight: 700">KOH</span>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">これは何の植物？</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">ブラックペッパー（胡椒）です。2026年の6月から、鉢植えで育てています。</p>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">なぜここにあるの？</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">家で使う胡椒が、自家製のもので自給できたら、とても面白いと思ったのが、きっかけです。</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">生の胡椒を、焼き鳥にのせて食べてみたいです。</p>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">気をつけること（注意が多い植物です）</h2>
+<div style="padding: 14px; background: #F6E7A6; border-radius: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #3B3411">寒さにとても弱い</span><span style="font-size: 14px; line-height: 1.7; color: #3B3411">15℃以下にしてはいけません。10月から、室内で管理します。</span></div>
+<div style="padding: 14px; background: #F6E7A6; border-radius: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; color: #3B3411">直射日光がきらい</span><span style="font-size: 14px; line-height: 1.7; color: #3B3411">夏は外で育てますが、直射日光の当たらない場所に置きます。</span></div>
+<span style="font-size: 14px; font-weight: 700">今年の夏の工夫</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">山椒の木の陰に置いて、黒いネットもかけて、直射日光をさけて育てました。</p>
+<img src="./assets/5b0d94970f7de25abac0b63d9d10991f.jpg" alt="山椒の木の陰で、黒いネットをかけた胡椒" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px">
+<span style="font-size: 12px; color: #5B6B5E">山椒の木の陰で、黒いネットをかけているところ</span>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">黒胡椒と白胡椒</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">同じ胡椒の実でも、処理の違いで、黒胡椒と白胡椒に分かれます。</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="padding: 12px 14px; background: #F6F3EA; border-radius: 14px"><span style="font-size: 14px; font-weight: 700">黒胡椒</span><p style="margin: 4px 0 0 0; font-size: 14px; line-height: 1.7">外皮が緑のまま乾かして、黒くしたもの。</p></div><div style="padding: 12px 14px; background: #F6F3EA; border-radius: 14px"><span style="font-size: 14px; font-weight: 700">白胡椒</span><p style="margin: 4px 0 0 0; font-size: 14px; line-height: 1.7">外皮が赤になったものを乾かして、外皮をむいたもの。</p></div></div>
+<span style="font-size: 12px; color: #5B6B5E">いつか収穫できたら、この2つを作り分けてみたいです</span>
+</div>
+
+<div style="{{blockStyle}}">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #2F5D3A">いまの様子</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">まだ、一度も収穫できたことはありません。収穫できたら、ここに書き足します。</p>
+</div>
+
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; align-items: center; gap: 14px">
+<div style="flex: none; width: 84px; height: 84px; background: #23312A; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 18px; font-weight: 700">QR</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 700">この木に貼るQRコード</span>
+<span style="font-size: 12px; color: #5B6B5E; line-height: 1.5">読み取ると、このページが開きます（誰でも見られます）</span>
+</div>
+</div>
+
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{askPin}}" style="min-height: 52px; border-radius: 26px; border: 0; background: #2F5D3A; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">編集する（家族用・合言葉）</button>
+</sc-if>
+</div>
+
+<sc-if value="{{pinOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; overflow: auto; background: rgba(35,49,42,0.55)">
+<div style="margin: 90px 20px 0 20px; padding: 20px; border-radius: 24px; background: #F6F3EA; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="width: 100%; display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #2F5D3A">家族の合言葉</h2>
+<button onClick="{{closePin}}" aria-label="閉じる" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<span style="font-size: 13px; color: #4A5A4D">4けたの数字を入れてください（モックなのでどの数字でも開きます）</span>
+<div style="display: flex; gap: 14px">
+<sc-for list="{{pinDots}}" as="d" hint-placeholder-count="4">
+<span style="{{d.style}}"></span>
+</sc-for>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+<sc-if value="{{k.blank}}" hint-placeholder-val="{{ false }}">
+<div></div>
+</sc-if>
+<sc-if value="{{k.isKey}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{k.press}}" aria-label="{{k.aria}}" style="min-height: 56px; border-radius: 16px; border: 0; background: #FFFFFF; color: #23312A; font-size: 22px; font-weight: 700; cursor: pointer">{{k.label}}</button>
+</sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const pin = s.pin || '';
+const editing = !!s.editing;
+const press = (d) => () => {
+const cur = (this.state && this.state.pin) || '';
+if (cur.length >= 4) return;
+const next = cur + d;
+if (next.length === 4) {
+this.setState({ pin: '', pinOpen: false, editing: true });
+} else {
+this.setState({ pin: next });
+}
+};
+const keys = ['1','2','3','4','5','6','7','8','9'].map((d) => ({ label: d, aria: d, isKey: true, blank: false, press: press(d) }));
+keys.push({ label: '', aria: '', isKey: false, blank: true, press: () => {} });
+keys.push({ label: '0', aria: '0', isKey: true, blank: false, press: press('0') });
+keys.push({ label: '消す', aria: '1文字消す', isKey: true, blank: false, press: () => this.setState({ pin: ((this.state && this.state.pin) || '').slice(0, -1) }) });
+const photoStyle = (bg) => 'aspect-ratio: 1 / 1; border-radius: 12px; background: ' + bg + '; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #23312A';
+const bgs = ['#F3E3A1', '#CFE0C3', '#E9D9A4', '#D7E4CF', '#F6E7A6', '#CFE0C3'];
+return {
+editing,
+notEditing: !editing,
+pinOpen: !!s.pinOpen,
+askPin: () => { if (!editing) this.setState({ pinOpen: true, pin: '' }); },
+closePin: () => this.setState({ pinOpen: false, pin: '' }),
+endEdit: () => this.setState({ editing: false }),
+blockStyle: 'padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 10px;' + (editing ? ' outline: 2px dashed #2F5D3A; outline-offset: -2px;' : ''),
+photoButtonLabel: editing ? '写真を追加する' : '写真を追加（合言葉が必要）',
+photos: [],
+photoCount: '',
+pinDots: [0, 1, 2, 3].map((i) => ({ style: 'width: 18px; height: 18px; border-radius: 9px; border: 2px solid #2F5D3A; background: ' + (i < pin.length ? '#2F5D3A' : 'transparent') })),
+keys
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>わが家の庭 パソコン表示</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Zen Maru Gothic',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="box-sizing: border-box; min-height: 860px; background: #F6F3EA; color: #23312A; font-family: 'Zen Maru Gothic', system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; justify-content: center">
+<h1 style="margin: 0; font-size: 40px; font-weight: 700; color: #2F5D3A; text-align: center">わが家の庭</h1>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="position: relative; flex: 999 1 560px; min-width: 0; min-height: 360px">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 52%, transparent 100%); mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 52%, transparent 100%)">
+<img src="./assets/ffde96dc8b1cb279226104fe0715d851.jpg" alt="家族の庭のはじまりの絵" style="width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply">
+</div>
+<span style="position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 6px 16px; border-radius: 14px; background: rgba(35,49,42,0.78); color: #FFFFFF; font-size: 14px; font-weight: 700; white-space: nowrap">はじまりの絵（このあと庭の写真に切り替わります）</span>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; padding: 24px; background: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; color: #2F5D3A">11月 今月やること</h2>
+<span style="font-size: 12px; color: #5B6B5E">サンプル</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; min-width: 64px; padding: 4px 8px; border-radius: 10px; background: #F6E7A6; color: #3B3411; font-size: 12px; font-weight: 700; text-align: center">レモン</span><span style="font-size: 15px; line-height: 1.6">地植え。寒い夜は不織布や藁で根元と枝を守る</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; min-width: 64px; padding: 4px 8px; border-radius: 10px; background: #F6E7A6; color: #3B3411; font-size: 12px; font-weight: 700; text-align: center">ゆず・シークワーサー</span><span style="font-size: 15px; line-height: 1.6">鉢なので、霜が降りる前に軒下へ移動</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; min-width: 64px; padding: 4px 8px; border-radius: 10px; background: #F6E7A6; color: #3B3411; font-size: 12px; font-weight: 700; text-align: center">雨水タンク</span><span style="font-size: 15px; line-height: 1.6">落ち葉やゴミを掃除して、水の通り道を確認</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; min-width: 64px; padding: 4px 8px; border-radius: 10px; background: #F6E7A6; color: #3B3411; font-size: 12px; font-weight: 700; text-align: center">胡椒</span><span style="font-size: 15px; line-height: 1.6">鉢のまま室内で管理中（10月から）</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #2F5D3A">庭木・野菜・設備</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 10px 16px; background: #FFFFFF; border-radius: 18px; box-sizing: border-box">
+<span style="{{it.badge}}">{{it.initial}}</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 700">{{it.name}}</span><span style="font-size: 12px; color: #5B6B5E">{{it.sub}}</span></span>
+</div>
+</sc-for>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const tree = 'flex: none; width: 44px; height: 44px; border-radius: 22px; background: #F6E7A6; color: #3B3411; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700';
+const fac = 'flex: none; width: 44px; height: 44px; border-radius: 22px; background: #CFDDE6; color: #1D2F3A; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700';
+const veg = 'flex: none; width: 44px; height: 44px; border-radius: 22px; background: #D9E8C4; color: #23312A; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700';
+const mk = (name, initial, sub, badge) => ({ name, initial, sub, badge });
+return {
+items: [
+mk('レモン', 'レ', '地植え', tree),
+mk('山椒', '山', '', tree),
+mk('胡椒', '胡', '鉢植え・10月から室内', tree),
+mk('オリーブ', 'オ', '', tree),
+mk('シークワーサー', 'シ', '鉢植え', tree),
+mk('ゆず', 'ゆ', '鉢植え', tree),
+mk('ブドウ', 'ブ', '', tree),
+mk('ホップ', 'ホ', '', tree),
+mk('ローズマリー', 'ロ', '', tree),
+mk('ジャガイモ', 'ジ', '野菜', veg),
+mk('トマト', 'ト', '野菜', veg),
+mk('ピーマン', 'ピ', '野菜', veg),
+mk('きゅうり', 'き', '野菜', veg),
+mk('ナス', 'ナ', '野菜', veg),
+mk('ゴーヤ', 'ゴ', '野菜', veg),
+mk('唐辛子', '唐', '野菜', veg),
+mk('ズッキーニ', 'ズ', '野菜', veg),
+mk('ニンニク', 'ニ', '野菜', veg),
+mk('バジル', 'バ', '野菜', veg),
+mk('雨水タンク', 'タ', '設備', fac),
+mk('雨水井戸', '井', '設備', fac)
+]
+};
+}
+}
+</script>
+</body>
+</html>
