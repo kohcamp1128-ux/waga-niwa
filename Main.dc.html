@@ -360,7 +360,7 @@ const press = (d) => () => {
 const cur = (this.state && this.state.epin) || '';
 if (cur.length >= 4) return;
 const next = cur + d;
-if (next.length === 4) { this.setState({ epin: '', eunlocked: ['1128','0621','0401'].indexOf(next) >= 0 }); } else { this.setState({ epin: next }); }
+if (next.length === 4) { this.setState({ epin: '', eunlocked: ['1128','0621','0401','0711'].indexOf(next) >= 0 }); } else { this.setState({ epin: next }); }
 };
 const ks = ['1','2','3','4','5','6','7','8','9'].map((d) => ({ label: d, aria: d, isKey: true, blank: false, press: press(d) }));
 ks.push({ label: '', aria: '', isKey: false, blank: true, press: () => {} });
