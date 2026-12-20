@@ -20,6 +20,7 @@
 <link rel="apple-touch-icon" href="./assets/4552d9153647904b7736f45b6519cc52.png">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
+html,body{overscroll-behavior:none}
 body{margin:0;background:#F6F3EA;font-family:'Zen Maru Gothic',system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
@@ -359,7 +360,7 @@ const press = (d) => () => {
 const cur = (this.state && this.state.epin) || '';
 if (cur.length >= 4) return;
 const next = cur + d;
-if (next.length === 4) { this.setState({ epin: '', eunlocked: true }); } else { this.setState({ epin: next }); }
+if (next.length === 4) { this.setState({ epin: '', eunlocked: ['1128','0621','0401'].indexOf(next) >= 0 }); } else { this.setState({ epin: next }); }
 };
 const ks = ['1','2','3','4','5','6','7','8','9'].map((d) => ({ label: d, aria: d, isKey: true, blank: false, press: press(d) }));
 ks.push({ label: '', aria: '', isKey: false, blank: true, press: () => {} });
