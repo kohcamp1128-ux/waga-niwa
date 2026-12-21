@@ -95,7 +95,6 @@ button{font-family:inherit}
 <img src="{{p.src}}" alt="{{p.label}}" style="{{p.style}}">
 </sc-for>
 </div>
-<button onClick="{{askPin}}" style="min-height: 48px; border-radius: 16px; border: 2px solid #2F5D3A; background: transparent; color: #2F5D3A; font-size: 15px; font-weight: 700; cursor: pointer">{{photoButtonLabel}}</button>
 </div>
 
 <div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; align-items: center; gap: 14px">
@@ -106,9 +105,6 @@ button{font-family:inherit}
 </div>
 </div>
 
-<sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{askPin}}" style="min-height: 52px; border-radius: 26px; border: 0; background: #2F5D3A; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">編集する（家族用・合言葉）</button>
-</sc-if>
 </div>
 
 <sc-if value="{{pinOpen}}" hint-placeholder-val="{{ false }}">
