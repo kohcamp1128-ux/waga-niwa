@@ -64,8 +64,7 @@ button{font-family:inherit}
 
 <div style="margin: 14px 20px 0 20px; padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 0 rgba(47,93,58,0.12)">
 <div style="display: flex; align-items: baseline; justify-content: space-between">
-<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #2F5D3A">11月 今月やること</h2>
-<span style="font-size: 11px; color: #5B6B5E">サンプル</span>
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #2F5D3A">{{monthLabel}} 今月やること</h2>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
@@ -297,6 +296,21 @@ renderVals() {
 const s = this.state || {};
 const slide = s.slide || 0;
 const menuOpen = !!s.menu;
+const monthTasks = {
+1: [{ who: '味噌', what: '毎年1月は味噌づくり。大豆・麹・塩を用意して仕込む' }, { who: 'レモン', what: '寒い夜は不織布や藁で根元と枝を守る' }, { who: 'ゆず・シークワーサー', what: '鉢は霜が降りない軒下で管理' }, { who: '胡椒', what: '鉢のまま室内で管理' }],
+2: [{ who: 'レモン', what: '寒さが続くので、不織布や藁で守り続ける' }, { who: 'ゆず・シークワーサー', what: '鉢は軒下のまま。霜に当てない' }, { who: '味噌', what: '置き場所の様子を見て、カビが出ていないか確認' }, { who: '胡椒', what: '鉢のまま室内で管理' }],
+3: [{ who: '庭全体', what: '暖かくなってきたら、冬の寒さ対策を少しずつ外す' }, { who: '胡椒', what: '外に出す時期を考える。急に寒くなる日は室内へ' }, { who: '野菜', what: '夏野菜の畑や鉢の準備を始める' }],
+4: [{ who: '雨水タンク', what: '落ち葉やゴミを掃除して、水の通り道を確認' }, { who: '夏野菜', what: 'トマト・ナス・きゅうりなどの苗を植える準備' }, { who: '庭木', what: '新しい芽や花の様子を見る' }],
+5: [{ who: '夏野菜', what: '苗の水やりと、支柱・ネットの準備' }, { who: '庭木', what: '水切れしないように、鉢の土の乾き具合を見る' }, { who: '雨水タンク', what: '雨水をためて、水やりに使う' }],
+6: [{ who: '梅干し', what: '毎年6〜7月は梅干し作り。梅が熟したら仕込む' }, { who: '夏野菜', what: '収穫が始まる。実を見逃さないようにする' }, { who: '庭木', what: '暑くなる前に、水やりの時間を決める' }],
+7: [{ who: '梅干し', what: '梅雨が明けたら、天気のいい日に干す' }, { who: '夏野菜', what: '朝夕に水やりをして、収穫する' }, { who: '庭木', what: '暑い日は、朝や夕方に水をあげる' }],
+8: [{ who: '庭全体', what: '暑い日は、朝や夕方に水やり' }, { who: '雨水タンク', what: 'ためた雨水を水やりに使う' }, { who: '夏野菜', what: 'できた実を収穫して、料理に使う' }],
+9: [{ who: '庭全体', what: '台風の前に、鉢を安全な場所へ移動' }, { who: '野菜', what: '夏野菜の片付けと、秋の準備' }, { who: '庭木', what: '秋の実りの様子を見る' }],
+10: [{ who: 'シークワーサー', what: '毎年10〜11月はシークワーサーの仕事' }, { who: '胡椒', what: '鉢を室内に入れて管理する（10月から）' }, { who: '庭全体', what: '寒くなる前に、冬の準備を始める' }],
+11: [{ who: 'レモン', what: '地植え。寒い夜は不織布や藁で根元と枝を守る' }, { who: 'ゆず・シークワーサー', what: '鉢なので、霜が降りる前に軒下へ移動' }, { who: '雨水タンク', what: '落ち葉やゴミを掃除して、水の通り道を確認' }, { who: '胡椒', what: '鉢のまま室内で管理中（10月から）' }],
+12: [{ who: 'レモン', what: '地植え。寒い夜は不織布や藁で根元と枝を守る' }, { who: 'ゆず・シークワーサー', what: '鉢は霜の当たらない軒下で管理' }, { who: '雨水タンク', what: '落ち葉やゴミがたまっていないか確認' }, { who: '胡椒', what: '鉢のまま室内で管理' }]
+};
+const nowMonth = new Date().getMonth() + 1;
 const slides = [
 { label: 'ロゴ', src: './assets/f283aa96572dc63174dbcc67a8a4fd9e.jpg', logo: true },
 { label: 'トマト', src: './assets/f283aa96572dc63174dbcc67a8a4fd9e.jpg' },
@@ -379,12 +393,8 @@ imgStyle: cur.drawing
 ? 'width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply'
 : 'width: 100%; height: 100%; object-fit: cover; opacity: 0.92',
 dots: slides.map((x, i) => ({ style: 'width: ' + (i === slide ? 22 : 8) + 'px; height: 8px; border-radius: 4px; background: ' + (i === slide ? '#2F5D3A' : '#B9C7B8') })),
-tasks: [
-{ who: 'レモン', what: '地植え。寒い夜は不織布や藁で根元と枝を守る' },
-{ who: 'ゆず・シークワーサー', what: '鉢なので、霜が降りる前に軒下へ移動' },
-{ who: '雨水タンク', what: '落ち葉やゴミを掃除して、水の通り道を確認' },
-{ who: '胡椒', what: '鉢のまま室内で管理中（10月から）' }
-],
+tasks: monthTasks[nowMonth],
+monthLabel: nowMonth + '月',
 trees: [
 mk('レモン', 'レ', '地植え', true, 'Lemon.dc.html'),
 mk('山椒', '山', '朝倉山椒', true, 'Sansho.dc.html'),
